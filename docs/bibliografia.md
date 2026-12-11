@@ -4,7 +4,8 @@
 
 - IOC – [Fonaments de maquinari (0371), CFGS ASIX](https://ioc.xtec.cat/materials/FP/Recursos/fp_asx_m0371_/web/fp_asx_m0371_htmlindex/material_pdf.html): material de referència del mòdul.
 - IOC – [Fonaments de maquinari (MP05, versió anterior per UF), CFGS ASIX](https://ioc.xtec.cat/materials/FP/Recursos/fp_asx_m05_/web/fp_asx_m05_htmlindex/material_pdf.html).
-- IOC – [Muntatge i manteniment d'equips (MP01), CFGM SMX](https://ioc.xtec.cat/materials/FP/Recursos/fp_smx_m01_/web/fp_smx_m01_htmlindex/material_pdf.html): repàs de components i muntatge per a l'A2 i l'A3.
+- IOC – [Muntatge i manteniment d'equips (0221), CFGM SMX](https://ioc.xtec.cat/materials/FP/Recursos/fp_smx_m0221_/web/fp_smx_m0221_htmlindex/material_pdf.html): repàs de components i muntatge per a l'A2 i l'A3.
+- IOC – [Muntatge i manteniment d'equips (MP01, versió anterior per UF), CFGM SMX](https://ioc.xtec.cat/materials/FP/Recursos/fp_smx_m01_/web/fp_smx_m01_htmlindex/material_pdf.html).
 - Garceta – *Fonaments de maquinari* (ISBN 978-84-1903-438-0).
 - Cisco Networking Academy – [IT Essentials](https://www.netacad.com/courses/it-essentials).
 

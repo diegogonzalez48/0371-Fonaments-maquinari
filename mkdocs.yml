@@ -35,19 +35,22 @@ theme:
         name: Mode clar
 nav:
   - Inici: index.md
-  - Taller i laboratori: laboratori.md
-  - "RA5 · Prevenció de riscos":
-      - "A1 · Treballar amb seguretat al taller": a1-seguretat.md
-  - "RA1 · Equips i perifèrics":
-      - "A2 · Analitzar, muntar i connectar un equip": a2-muntatge.md
-      - "A3 · Firmware, diagnosi i avaries": a3-firmware-diagnosi.md
-  - "RA2 · Programari":
-      - "A4 · Seleccionar, instal·lar i inventariar programari": a4-programari.md
-  - "RA3 · Imatges":
-      - "A5 · Crear, desplegar i restaurar imatges": a5-imatges.md
-  - "RA4 · CPD":
-      - "A6 · Maquinari de CPD i gestió fora de banda": a6-cpd.md
-      - "A7 · Inventari, documentació i residus": a7-inventari-residus.md
+  - Teoria del currículum:
+      - teoria/index.md
+      - "1. Equips i perifèrics": teoria/1-equips-periferics.md
+      - "2. Programari": teoria/2-programari.md
+      - "3. Imatges de programari": teoria/3-imatges.md
+      - "4. Maquinari de CPD": teoria/4-cpd.md
+      - "5. Prevenció i medi ambient": teoria/5-prevencio-ambient.md
+  - Guia del laboratori:
+      - Taller i laboratori: laboratori.md
+      - "RA5 · A1 · Treballar amb seguretat al taller": a1-seguretat.md
+      - "RA1 · A2 · Analitzar, muntar i connectar un equip": a2-muntatge.md
+      - "RA1 · A3 · Firmware, diagnosi i avaries": a3-firmware-diagnosi.md
+      - "RA2 · A4 · Seleccionar, instal·lar i inventariar programari": a4-programari.md
+      - "RA3 · A5 · Crear, desplegar i restaurar imatges": a5-imatges.md
+      - "RA4 · A6 · Maquinari de CPD i gestió fora de banda": a6-cpd.md
+      - "RA4 · A7 · Inventari, documentació i residus": a7-inventari-residus.md
   - Annexos:
       - "Annex · Del material de 2021-22 a 2026-27": annex-historic.md
   - Bibliografia i certificacions: bibliografia.md

@@ -214,6 +214,7 @@ En cas de **risc greu i imminent**, es té dret a **aturar la feina** i marxar.
 | **C** | Gasos |
 | **D** | Metalls |
 | **F** | Olis de cuina |
+| **L** | Bateries d'ió de liti: classe nova a la norma ISO 3941:2026, que encara no surt a la majoria d'extintors |
 
 Tot accident **i incident sense lesions** s'ha de comunicar i investigar: el proper pot ser pitjor.
 
@@ -251,6 +252,7 @@ Bona part de l'impacte d'un portàtil es produeix en **fabricar-lo**: allargar-n
 | **Reglament (UE) 2023/1542** | Piles i bateries |
 | **RoHS** (Directiva 2011/65/UE) | Limita substàncies perilloses en aparells |
 | **Ecodisseny** (Reglament UE 2024/1781) | Productes duradors i reparables |
+| **Dret a reparar** (Directiva UE 2024/1799) | Obliga els fabricants a reparar certs productes. S'aplica des del 31/7/2026, però a finals d'any Espanya encara no l'havia incorporat: comprova'n l'estat |
 
 ### Separar
 
@@ -289,6 +291,141 @@ Una empresa ha de lliurar els residus a un **gestor autoritzat** i guardar-ne el
 | EPI | Guants si hi ha vores |
 | Residus | Font vella al contenidor de RAEE |
 | En cas d'accident | Tallar corrent, 112 |
+
+## Aprofundiment
+
+### Per què 230 volts poden matar
+
+La **llei d'Ohm** diu quina intensitat passa: I = V / R.
+
+| Situació | Resistència aproximada del cos | Corrent |
+| --- | --- | --- |
+| Pell seca | Molt variable; per exemple, 2 000 Ω | 230 / 2 000 = **115 mA** |
+| Pell mullada | Per exemple, 1 000 Ω | 230 / 1 000 = **230 mA** |
+| Mateixa pell mullada, a 12 V | 1 000 Ω | 12 mA |
+
+A partir d'uns **30 mA** ja hi ha perill greu. Per això el diferencial salta en aquest valor, i per això l'interior d'un PC (12 V) és molt menys perillós que l'interior de la seva **font** (230 V a l'entrada i uns 400 V als condensadors).
+
+| Dispositiu | Protegeix | De què |
+| --- | --- | --- |
+| **Magnetotèrmic** | La **instal·lació** | Sobrecàrrega i curtcircuit |
+| **Diferencial** | Les **persones** | Corrent que s'escapa a terra |
+| **Presa de terra** | Totes dues | Dona un camí segur al corrent |
+
+El diferencial **no** salta si algú toca alhora la fase i el neutre: el corrent torna pel cable i no se n'escapa gens. S'ha de prémer el botó de prova de tant en tant.
+
+### Sobrecarregar una regleta
+
+Una regleta porta marcat **10 A**: 10 × 230 = 2 300 W com a màxim.
+
+| Endollat | Potència |
+| --- | --- |
+| 4 PC amb monitor | 4 × 150 = 600 W |
+| Impressora làser, en escalfar | 900 W |
+| Estufa que ha portat algú | 1 500 W |
+| **Total** | **3 000 W**, 13 A |
+
+Supera el límit i el cable s'escalfa. El magnetotèrmic de 16 A **no salta**: per a ell, 13 A són normals. Per això no s'endollen estufes a les regletes, ni una regleta en una altra.
+
+### Investigar un incident
+
+> En Marc es talla la mà amb la vora d'una caixa mentre canvia un disc, a dos quarts de vuit del vespre, sol i amb pressa.
+
+| Per què? | Resposta |
+| --- | --- |
+| Per què s'ha tallat? | La vora de la xapa és esmolada |
+| Per què la tocava? | No duia guants |
+| Per què no? | No n'hi havia de la seva talla |
+| Per què no n'hi havia? | Ningú controla l'estoc |
+| Per què anava amb pressa i sol? | Tres avaries planificades en una tarda |
+
+Conclusió dolenta: «En Marc ha d'anar amb més compte». Conclusions bones: caixes amb vores plegades en la propera compra, estoc de guants amb un responsable i planificar la feina. **S'actua sobre les causes, no sobre la persona.**
+
+### Avaluar el taller: exemple
+
+| Risc | Prob. | Gravetat | Nivell | Mesura | Responsable i termini |
+| --- | --- | --- | --- | --- | --- |
+| Entrebancar-se amb cables | Alta | Greu | **Important** | Canals i cables recollits | Manteniment, 1 setmana |
+| Contacte elèctric amb una font oberta | Baixa | Molt greu | **Moderat** | Prohibit obrir-les; cartell | Docent, avui |
+| Mal d'esquena en moure servidors | Mitjana | Greu | **Moderat** | Carretó i dues persones | Coordinació, 1 mes |
+| Incendi de bateries velles | Baixa | Molt greu | **Moderat** | Caixa metàl·lica ventilada i recollida trimestral | Docent, 2 setmanes |
+| Tall amb la xapa | Mitjana | Lleu | **Tolerable** | Guants a mà | Docent, avui |
+
+Una avaluació sense **responsable i termini** és només una llista de coses que preocupen.
+
+### Bateries de liti
+
+| Estat | Què fas |
+| --- | --- |
+| Normal | Guardar-la a mitja càrrega, lluny de calor |
+| Ha rebut un cop | Aïllar-la i observar-la: pot reaccionar **hores després** |
+| **Inflada** | Deixar de fer-la servir, no punxar ni prémer, contenidor no inflamable a l'exterior o ventilat, gestor |
+| Fuma o crema | Evacuar, 112. Si s'encén, l'aigua en gran quantitat **refreda**; pot tornar a encendre's |
+
+Aquests focs són tan particulars que la norma internacional de 2026 els ha donat una classe pròpia, la **L**. Un extintor de CO₂ apaga la flama d'un equip elèctric, però **no atura** la reacció dins de la bateria.
+
+Des del 18 de febrer de 2027, el reglament europeu exigeix que l'usuari pugui treure i canviar les bateries de molts aparells portàtils, amb excepcions.
+
+### Cuidar-se davant de la pantalla
+
+| Molèstia | Causa habitual | Canvi |
+| --- | --- | --- |
+| Ulls secs, vista cansada | Es parpelleja menys; reflexos | Cada 20 minuts, mirar lluny uns segons; pantalla de costat a la finestra |
+| Dolor de coll | Portàtil massa baix | Suport i teclat a part |
+| Formigueig als dits | Canell doblegat | Teclat pla, ratolí a prop |
+| Dolor lumbar | Cadira sense suport, moltes hores | Regular-la; aixecar-se cada hora |
+
+El dolor que es repeteix **es comunica**: detectat aviat té solució, i ignorat pot acabar en malaltia professional.
+
+### Els números del medi ambient
+
+**Apagar els equips.** Un PC amb monitor gasta uns 80 W:
+
+- Encès 8 hores, 220 dies: **141 kWh** l'any.
+- Encès sempre: **701 kWh** l'any.
+- Diferència: 560 kWh, uns **100 € per equip**. En una aula de 30, 3 000 € l'any.
+
+**Allargar la vida.** Portàtil de 900 €:
+
+| | Canviar-lo cada 4 anys | Posar-hi SSD i RAM (120 €) i arribar a 7 |
+| --- | --- | --- |
+| Cost per any | 225 € | (900 + 120) / 7 = **146 €** |
+| Aparells fabricats en 28 anys | 7 | **4** |
+
+Com que bona part de l'impacte es fa en la fabricació, els tres aparells de menys són la millora més gran.
+
+### El recorregut d'un equip vell
+
+1. **Serveix a algú?** Reutilitzar dins, o donar-lo.
+2. **Dades**: esborrat segur o destrucció, amb registre del número de sèrie.
+3. **Peces aprofitables**: memòria, font, disc.
+4. **Bateria a part**.
+5. **Gestor autoritzat**, amb document de lliurament.
+6. **Baixa** a l'inventari, amb la referència del document.
+
+Portar-lo a un ferroveller «que passa a recollir-lo gratis» incompleix la llei: l'empresa continua sent responsable del residu, i també de les dades.
+
+## Exercicis resolts
+
+??? example "1. Ordenar les mesures"
+    Cal netejar 40 equips molt plens de pols. Ordena: mascareta, aspirador amb filtre, fer-ho a l'exterior, rotar les persones, posar filtres a les caixes perquè no torni a passar.
+
+    1. **Filtres** a les caixes: combat l'origen. 2. **Exterior** i **aspirador amb filtre**: protecció col·lectiva. 3. **Rotació**: organització. 4. **Mascareta** i ulleres: individual. Totes juntes, però en aquest ordre de prioritat. Bufar amb aire comprimit dins de l'aula seria el pitjor.
+
+??? example "2. Quin senyal?"
+    Digues color i forma: a) no passar amb marcapassos; b) perill de càrregues suspeses; c) obligatori fer servir calçat de seguretat; d) farmaciola; e) mànega d'incendis.
+
+    a) **Vermell**, rodó. b) **Groc**, triangle. c) **Blau**, rodó. d) **Verd**, rectangle. e) **Vermell**, rectangle.
+
+??? example "3. Accident elèctric"
+    En entrar al taller trobes una companya a terra amb un cable a la mà. Què fas, pas a pas?
+
+    1. **No tocar-la**. 2. Tallar el corrent al **quadre**; si no es pot, separar el cable amb una cosa **aïllant i seca**. 3. Cridar i trucar al **112**. 4. Comprovar si respon i respira. 5. Si no respira, **RCP** i demanar el desfibril·lador. 6. Encara que es trobi bé, l'ha de veure un metge: el ritme cardíac es pot alterar més tard.
+
+??? example "4. Separar residus"
+    Reparant un portàtil et queden: bateria inflada, placa espatllada, disc amb dades, caixa de cartró, pasta tèrmica i draps amb alcohol. On va cada cosa?
+
+    **Bateria**: contenidor específic, avisant que és inflada i sense prémer-la. **Placa**: RAEE. **Disc**: primer destruir les dades, i després RAEE. **Cartró**: blau. **Draps amb alcohol**: residu especial, en un recipient tancat i lluny de fonts de calor. **Pasta tèrmica**: segons la seva fitxa de seguretat, normalment també especial.
 
 ## Preguntes de repàs
 

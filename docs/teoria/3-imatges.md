@@ -243,6 +243,157 @@ Amb *multicast*, trenta equips triguen gairebé el mateix que un, però tots van
 | Conté dades d'usuari | No | Sí |
 | Freqüència | Cada pocs mesos | Cada dia |
 
+## Aprofundiment
+
+### El límit de MBR, comprovat
+
+Un disc de 4 TB amb taula MBR:
+
+```text
+The size of this disk is 4 TiB. DOS partition table format cannot be used on drives
+for volumes larger than 2199023255040 bytes for 512-byte sectors. Use GPT.
+g.img1   … 2T   Linux          ← es perd la meitat del disc
+```
+
+El mateix disc amb GPT, amb les particions que faria Windows:
+
+```text
+g.img1   512M   EFI System
+g.img2    16M   Microsoft reserved
+g.img3     4T   Microsoft basic data
+```
+
+D'on surt el 2 199 023 255 040? MBR desa la posició amb **32 bits**: 2³² sectors de 512 bytes = 2 TiB.
+
+### GPT es pot reparar
+
+S'esborra expressament el començament d'un disc de prova (els primers 34 sectors, on hi ha la taula):
+
+```text
+$ sgdisk -p disc.img
+Caution: invalid main GPT header, but valid backup; regenerating main header from backup!
+Main header: ERROR
+Backup header: OK
+```
+
+La còpia que GPT desa **al final del disc** permet recuperar-la amb `gdisk` (menú `r`, opcions `b` i `c`, i desar amb `w`):
+
+```text
+No problems found.
+   1   20.0 MiB   Sistema
+   2   43.0 MiB   Dades
+```
+
+Les particions tornen a sortir i les dades no s'han tocat. Amb MBR, sense còpia, caldria una eina com TestDisk. En tots dos casos, primer es fa una **imatge** del disc i es treballa sobre la còpia.
+
+### Tres maneres de copiar la mateixa partició
+
+Partició de **2 GB** amb 123 MB ocupats (mides reals):
+
+| Mètode | Mida |
+| --- | --- |
+| Per sectors (`dd`) | 2 147 MB |
+| Per blocs usats (`partclone`) | 235 MB |
+| Per blocs usats i comprimida amb zstd | **27 MB** |
+
+Per a un desplegament, la tercera: 80 vegades menys. Per a una **anàlisi forense** o per recuperar fitxers esborrats, només serveix la primera, perquè les altres dues **ometen** l'espai lliure, que és on hi ha els esborrats.
+
+### Quan el disc de destinació no té la mida justa
+
+```text
+Disc més petit:  Target partition size (1573 MB) is smaller than source (2148 MB).
+Disc més gran:   2,0 GB visibles d'un disc de 3 GB
+```
+
+- En un de **més petit** no es deixa, tot i que només hi hagi 123 MB de dades. Cal **reduir** la partició abans de capturar. Truc: preparar la màquina de referència amb un disc petit.
+- En un de **més gran** funciona, però sobra espai fins que s'amplia el sistema de fitxers (`resize2fs` a ext4; ampliar volum a Windows). Després, 2,9 GB. Eines com FOG i Clonezilla ho poden fer soles.
+
+### WIM: desar una sola vegada el que es repeteix
+
+Una carpeta de 163 MB que conté **dues còpies** del mateix:
+
+| | Mida |
+| --- | --- |
+| Imatge WIM amb la carpeta | 22,3 MB |
+| La mateixa, amb una **segona versió** que hi afegeix un programa | 22,9 MB |
+
+Els fitxers repetits es desen una sola vegada, i dues imatges gairebé iguals al mateix fitxer costen poc més que una. Per això l'instal·lador de Windows porta Home, Pro i Education en un sol `install.wim`.
+
+### Desplegar 30 equips: els números
+
+Imatge de 25 GB per una xarxa d'1 Gbit/s (uns 110 MB/s reals):
+
+| Mètode | Temps |
+| --- | --- |
+| Un USB, equip per equip, amb 15 minuts cadascun | 7,5 hores |
+| Xarxa, *unicast*: 30 còpies que surten del mateix servidor | 30 × 25 000 / 110 = **114 minuts** |
+| Xarxa, *multicast*: una sola còpia per a tots | **4 minuts** en teoria; a la pràctica, el ritme de l'equip més lent |
+
+El límit de l'*unicast* és **la targeta del servidor**. Amb 10 Gbit/s també baixaria a uns 11 minuts, si el disc del servidor ho aguanta. El *multicast* necessita que els commutadors el gestionin bé (IGMP snooping); si no, inunda tota la xarxa.
+
+### PXE, quan no arrenca
+
+| On s'atura | Què falta |
+| --- | --- |
+| `PXE-E51: No DHCP offers` | El DHCP no contesta: VLAN, cable, servei |
+| `PXE-E53: No boot filename` | Contesta un DHCP que **no** diu quin fitxer: sovint, el del centre |
+| `PXE-E32: TFTP timeout` | Tallafoc o servei TFTP |
+| `Access denied` o pantalla vermella | **Secure Boot**: carregador sense signatura vàlida |
+| Es queda en un menú i torna a començar | L'equip no està registrat o no té cap tasca |
+
+Un detall que enganya: BIOS i UEFI necessiten fitxers d'arrencada **diferents**. Si els PC vells arrenquen i els nous no, sol ser això.
+
+### Secure Boot i les imatges antigues
+
+Els certificats de Microsoft de 2011 amb què se signaven els carregadors han anat caducant el 2026: dos al juny i l'últim a l'octubre. Els substitueixen els de **2023**.
+
+| Què cal revisar | Per què |
+| --- | --- |
+| Que els equips tinguin els certificats de 2023 | Sense, no rebran correccions de l'arrencada |
+| USB d'instal·lació i imatges antigues | El seu carregador és signat amb el certificat vell |
+| Eines (Clonezilla, FOG) | Fer servir versions recents |
+
+Els equips amb els certificats vells **continuen arrencant**, però queden sense protecció nova. El detall és a la [guia de l'A3](../a3-firmware-diagnosi.md).
+
+### Fer una imatge neta: la llista
+
+| Abans de capturar | Si s'oblida |
+| --- | --- |
+| Actualitzar el sistema | 30 equips baixant el mateix alhora |
+| Treure l'equip del domini | Trenta comptes d'equip en conflicte |
+| Esborrar perfils i historials | Dades personals a tots els equips |
+| Tancar sessions del navegador i del núvol | Tothom entra al compte de qui va fer la imatge |
+| `sysprep` o `machine-id` buit | Equips repetits |
+| Suspendre BitLocker | La imatge captura dades xifrades i no serveix |
+
+## Exercicis resolts
+
+??? example "1. Dissenyar particions"
+    Un portàtil amb SSD d'1 TB per a una persona amb Windows i Linux. Proposa la taula.
+
+    GPT. EFI de 512 MB (compartida), MSR de 16 MB, Windows de 450 GB, recuperació d'1 GB, Linux `/` de 150 GB, intercanvi de 8 GB i **dades** de 390 GB en NTFS, que tots dos llegeixen. Primer s'instal·la Windows i després Linux. BitLocker i arrencada dual conviuen malament: cal tenir la clau de recuperació.
+
+??? example "2. Triar el mètode"
+    a) Aula de 25 PC iguals que s'ha de deixar com nova cada estiu. b) 12 portàtils de cinc models diferents. c) Un servidor abans d'una actualització arriscada. d) El disc d'un equip que s'ha d'investigar.
+
+    a) **Imatge** amb FOG. b) **Instal·lació desatesa** i llista de programari: els controladors són diferents. c) **Imatge** del sistema, o instantània si és virtual, i còpia de les dades. d) Còpia **per sectors**, amb bloquejador d'escriptura i resum.
+
+??? example "3. La restauració que no arrenca"
+    La imatge es va fer en un PC amb BIOS i MBR. El nou és UEFI pur. Després de restaurar: *No bootable device*. Què fas?
+
+    La UEFI busca una partició **EFI** que no existeix. A Windows, `mbr2gpt /convert` pot transformar el disc. En general és millor **refer la imatge** en un equip UEFI: arreglar-ho en trenta màquines costa més. Es comprova sempre en **un** equip abans de llançar-ho a tots.
+
+??? example "4. Escriure al disc equivocat"
+    `lsblk` mostra `sda` 476,9G, `sdb` 28,9G (USB) i `nvme0n1` 931,5G amb `/`. Vols gravar una ISO a l'USB. Quina ordre i quina comprovació?
+
+    ```bash
+    lsblk -o NAME,SIZE,MODEL,TRAN,MOUNTPOINTS      # sdb: 28,9G, usb
+    sudo umount /dev/sdb1
+    sudo dd if=imatge.iso of=/dev/sdb bs=4M status=progress conv=fsync
+    ```
+
+    Mida, model i **connexió** (`usb`) coincideixen. S'escriu a `sdb`, el disc sencer, no a `sdb1`. Amb `sda` s'hauria destruït un disc de 477 GB sense cap pregunta.
+
 ## Preguntes de repàs
 
 ??? question "Quin tipus de taula de particions fas servir en un disc de 4 TB amb UEFI?"

@@ -278,6 +278,144 @@ Només **un** antivirus actiu: dos es molesten. Windows ja en porta un.
 
 Serveix per **complir** les llicències, saber què s'ha d'**actualitzar** quan surt una vulnerabilitat i no pagar el que ningú fa servir. A partir d'uns quants equips, es fa amb una eina com GLPI i un agent.
 
+## Aprofundiment
+
+### Quin compressor?
+
+El mateix conjunt de documents i programes, de 109 MB (mesures reals, amb un nucli):
+
+| Eina | Mida | Comprimir | Descomprimir |
+| --- | --- | --- | --- |
+| gzip | 32,3 MB | 3,4 s | 0,6 s |
+| **zstd**, nivell 3 | 28,3 MB | **0,4 s** | **0,1 s** |
+| zstd, nivell 19 | 20,7 MB | 38 s | 0,1 s |
+| xz | 19,6 MB | 37 s | 1,5 s |
+
+- Una còpia diària: zstd ràpid.
+- Una imatge que es desa **una** vegada i es restaura cent: nivell alt. Es paga un cop, i descomprimir continua sent ràpid.
+- 100 MB de dades aleatòries (com un fitxer xifrat o un vídeo) continuen ocupant **100 MB**: el que ja és comprimit no es pot tornar a comprimir.
+
+### Un ZIP amb contrasenya que ensenya massa
+
+| | ZIP clàssic | ZIP amb AES | 7z amb noms xifrats |
+| --- | --- | --- | --- |
+| Mètode que mostra l'eina | `ZipCrypto` | `AES-256` | — |
+| Es veuen els **noms** dels fitxers sense contrasenya? | **Sí** | **Sí** | No |
+| És segur? | **No** | Sí, amb una bona contrasenya | Sí, amb una bona contrasenya |
+
+Encara que el contingut estigui xifrat, un ZIP amb un fitxer que es diu `acomiadament-marta.pdf` ja ha explicat massa. I la contrasenya no s'envia al **mateix correu**.
+
+### El format adequat per a cada imatge
+
+Dues imatges de 1 200 × 800 píxels, en formats diferents:
+
+| | PNG | JPEG | WebP | SVG |
+| --- | --- | --- | --- | --- |
+| Imatge amb molts matisos, com una foto | 1 684 KB | 154 KB | **60 KB** | — |
+| Cercle blau sobre blanc, com un logotip | 7,4 KB | 17,2 KB | — | **0,1 KB** |
+
+El JPEG guanya de molt a la foto i **perd** al logotip, on a més hi deixa taques al voltant de les vores. No hi ha un format millor: depèn del contingut.
+
+### Recuperar un fitxer esborrat
+
+S'esborren una foto i un logotip d'un disc de prova i es passa PhotoRec:
+
+| | Resultat |
+| --- | --- |
+| Fitxers trobats | Tots dos |
+| Contingut | **Idèntic** byte a byte (mateix SHA-256) |
+| Nom i carpeta | **Perduts**: `f0016008.jpg`, `f0114688.png` |
+
+Després es fa **TRIM**, com fa un SSD automàticament, i es repeteix:
+
+| | Resultat |
+| --- | --- |
+| Fitxers trobats | **Cap** |
+
+Tres conclusions:
+
+1. «Esborrar» no elimina el contingut: no donis un disc amb els fitxers només esborrats.
+2. En un SSD, recuperar és qüestió de sort i de minuts.
+3. Encara que funcioni, trobar 4 000 fotos sense nom ni data és un malson. La **còpia** és el camí.
+
+### Verificar una descàrrega
+
+```bash
+sha256sum -c programa.iso.sha256        # programa.iso: OK
+gpg --verify SHA256SUMS.gpg SHA256SUMS  # Good signature from …
+```
+
+| Què fas | Què demostra |
+| --- | --- |
+| Comparar el resum | Que s'ha baixat bé |
+| Verificar la **signatura** del fitxer de resums | Que l'ha publicat **l'autor** |
+| Res | Confies en la sort |
+
+El primer resultat d'un cercador pot ser un **anunci** que porta a una web falsa amb un instal·lador modificat. Escriu l'adreça oficial o fes servir el gestor de paquets.
+
+### Desplegar a tota l'aula
+
+```powershell title="Windows: una llista per a tots els equips"
+winget export -o programari.json          # a l'equip de referència
+winget import -i programari.json --accept-package-agreements --accept-source-agreements
+```
+
+```bash title="Linux"
+sudo apt install -y libreoffice gimp inkscape keepassxc
+```
+
+| | A mà | Amb una llista |
+| --- | --- | --- |
+| 30 equips, 6 programes | 30 × 40 min = **20 hores** | Preparar-ho, 2 hores, i s'executa sol |
+| Tots iguals? | Difícil | Sí |
+| Documentat? | No | La llista **és** la documentació |
+| Refer un equip | 40 minuts | Una ordre |
+
+### El cost de debò: tres anys
+
+Suite ofimàtica per a 25 persones:
+
+| Concepte | Subscripció | Programari lliure |
+| --- | --- | --- |
+| Llicències | 25 × 11 € × 36 = 9 900 € | 0 € |
+| Migració de documents | 0 € | 1 500 € |
+| Formació | 0 € | 25 × 4 h × 20 € = 2 000 € |
+| Suport | Inclòs | 1 800 € |
+| **Total** | **9 900 €** | **5 300 €** |
+
+«Gratuït» costa 5 300 €, i tot i així surt millor **si** les macros i els formats dels clients funcionen. Això es descobreix amb una **prova pilot**, no al full de càlcul. I la subscripció pot incloure correu i emmagatzematge que l'altra opció hauria de sumar.
+
+### Programari sense suport
+
+| Producte | Situació |
+| --- | --- |
+| **Windows 10** | Suport acabat el 14/10/2025. Només rep pedaços qui està inscrit a les actualitzacions ampliades: fins al 12/10/2027 per a ús personal, i fins a l'octubre de 2028, de pagament, per a organitzacions |
+| **Office 2021** | Suport acabat el 13/10/2026 |
+
+Opcions: actualitzar, canviar de sistema (Linux allarga la vida d'un PC que no admet Windows 11), pagar l'ampliació o **aïllar-lo** de la xarxa. «Encara funciona» no és una opció: cada mes surten vulnerabilitats que ja no es corregiran.
+
+## Exercicis resolts
+
+??? example "1. Pots fer-ho amb aquesta llicència?"
+    a) Instal·lar en 20 PC de l'empresa un programa «gratuït per a ús personal». b) Modificar un programa GPL i fer-lo servir només dins de l'empresa. c) Vendre un producte tancat que inclou una biblioteca MIT. d) Passar un Windows OEM d'un PC vell a un de nou.
+
+    a) **No**. b) **Sí**, i sense publicar els canvis: l'obligació apareix en **distribuir-lo**. c) **Sí**, mantenint l'avís de l'autor. d) **No**: l'OEM està lligada al primer equip.
+
+??? example "2. Fer una comparativa"
+    Tres editors de PDF. Criteris: signatura digital (imprescindible), cost, facilitat. El B no signa. Com el puntues?
+
+    No es puntua: és un requisit **eliminatori** i el B queda fora. Els pesos són per als criteris desitjables. Si es posés un 0 a la signatura, el B encara podria guanyar per barat, i no serviria.
+
+??? example "3. L'equip va lent"
+    Un PC amb 8 GB triga quatre minuts a estar a punt. Hi ha 23 programes a l'inici, dos antivirus i un «optimitzador». Pla?
+
+    1. Apuntar com està **ara** (temps, memòria). 2. Treure un antivirus i l'optimitzador, amb la desinstal·lació normal. 3. Desactivar de l'inici el que no cal, **de mica en mica**. 4. Mirar la salut i l'espai del disc. 5. Tornar a mesurar. Si amb això no n'hi ha prou, SSD o memòria.
+
+??? example "4. Una eina portable"
+    Un company vol portar en un USB una eina portable per recuperar contrasenyes i fer-la servir als equips dels clients. Què li dius?
+
+    Que cal **autorització escrita** del client, que l'antivirus la bloquejarà i que no es pot demostrar d'on surt la versió. Si és per a una tasca concreta, es baixa de la font oficial, se'n verifica la signatura, es fa servir i es treu. I un USB que passa per molts equips és una bona manera d'escampar infeccions.
+
 ## Preguntes de repàs
 
 ??? question "Un programa és gratuït. És programari lliure?"

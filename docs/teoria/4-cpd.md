@@ -298,6 +298,126 @@ Un servidor sol durar de cinc a set anys. En la retirada: **esborrat segur** del
 6. Configurar RAID i comprovar una fallada.
 7. Afegir-lo al monitoratge i a les còpies.
 
+## Aprofundiment
+
+### Dissenyar un bastidor de debò
+
+Un centre necessita dos servidors (2U, 25 kg, 450 W cadascun), un NAS (2U, 18 kg, 150 W), dos commutadors (1U, 60 W), un tallafoc (1U, 40 W), un SAI (3U, 45 kg) i un panell de connexions (1U).
+
+| U | Equip | Per què aquí |
+| --- | --- | --- |
+| 24 | Panell de connexions | A prop de l'entrada de cables |
+| 23 | Guia de cables | Ordre i aire |
+| 21–22 | Commutadors | Cables curts cap al panell |
+| 20 | Tallafoc | A prop dels commutadors |
+| 10–19 | **Panells cecs**, reserva | Evitar que l'aire calent torni |
+| 8–9 | NAS | Menys pesant que els servidors |
+| 4–7 | Servidors | Pes a baix |
+| 1–3 | SAI | El més pesant, a baix de tot |
+
+- **Espai**: 4 + 2 + 2 + 1 + 3 + 1 + 1 = 14U de 24.
+- **Consum**: 900 + 150 + 120 + 40 = **1 210 W**.
+- **Pes**: més de 113 kg d'equips. Cal comprovar què aguanta el terra.
+
+### Dimensionar el SAI i l'autonomia
+
+1. 1 210 W amb factor 0,9 → 1 344 VA.
+2. Amb un 25 % de marge → 1 680 VA: es tria un de **2 200 VA**.
+3. Autonomia: ho diu la taula del fabricant **a aquella càrrega**. A mitja càrrega dura més del doble que a càrrega plena.
+4. Quant temps cal? Aturar les màquines virtuals i els servidors: uns 8 minuts, mesurats. Amb 15 n'hi ha prou.
+
+| Moment | Què passa |
+| --- | --- |
+| 0:00 | Se'n va el corrent; el SAI avisa per xarxa |
+| 2:00 | Encara no ha tornat: s'aturen les màquines no essencials |
+| 5:00 | S'aturen la resta i els servidors |
+| 13:00 | Tot apagat, amb bateria de sobra |
+| Torna el corrent | S'engega **per ordre**: xarxa, emmagatzematge, servidors, serveis |
+
+Sense el programari que atura els servidors, el SAI només **endarrereix** l'apagada brusca.
+
+### La calor també es calcula
+
+Tot el corrent que entra a un servidor en surt com a **calor**. Per a 4 kW d'equips:
+
+- Refrigeració necessària: 4 000 × 3,41 = **13 650 BTU/h**.
+- Aire que ha de circular perquè s'escalfi 12 °C en passar: uns **1 000 m³/h**.
+
+Un aparell domèstic no està pensat per funcionar 24 hores ni per treballar a l'hivern. I si n'hi ha un de sol i s'espatlla un dissabte, un armari tancat pot passar de 40 °C en menys d'una hora: cal un **sensor amb avís**, que és el més barat de tot.
+
+### PUE amb números
+
+Un CPD gasta 100 000 kWh al mes, dels quals 62 000 són dels equips.
+
+> PUE = 100 / 62 = **1,61**
+
+Si es tapen els forats, se separen els passadissos i es puja la temperatura d'entrada de 19 a 24 °C, el clima baixa 12 000 kWh:
+
+> PUE = 88 / 62 = **1,42**, i 12 000 × 0,16 € = **1 920 € al mes** d'estalvi
+
+El PUE no diu si els servidors **fan feina útil**. Un servidor al 5 % d'ús amb un PUE excel·lent continua sent un malbaratament: abans, consolidar.
+
+### Canviar un disc sense fer un desastre
+
+1. L'alerta diu: *badia 3, disc en error*. S'apunta el **número de sèrie**.
+2. Hi ha **còpia** recent? Es comprova abans de tocar res.
+3. S'encén el llum de localització i es mira si el número de sèrie coincideix amb l'etiqueta.
+4. Una segona persona ho confirma.
+5. Es treu, s'espera que s'aturi i es posa el nou: igual o **més gran**, i del mateix tipus.
+6. La reconstrucció comença sola o s'activa. Un disc de 16 TB necessita **més de 20 hores**.
+7. Fins que acaba, no es toca res més.
+8. El disc vell, amb dades, es guarda sota clau fins a destruir-lo.
+
+L'error més car és el del pas 3: les badies de vegades es numeren **des del 0**.
+
+### La BMC, amb Redfish
+
+```bash
+curl -s https://bmc-srv01.gestio.lab/redfish/v1/Systems/1 -u lectura |
+  jq '{Model, PowerState, Salut: .Status.Health, RAM: .MemorySummary.TotalSystemMemoryGiB}'
+```
+
+```json title="Resposta orientativa"
+{ "Model": "Servidor-X", "PowerState": "On", "Salut": "OK", "RAM": 128 }
+```
+
+La mateixa consulta a tots els servidors omple l'**inventari** sense aixecar-se de la cadira, i detecta una font espatllada que ningú havia vist. Es fa amb un usuari de **només lectura** i amb el certificat verificat.
+
+### Comprar, allotjar o núvol
+
+Un servei necessita un servidor durant cinc anys:
+
+| | Propi | Allotjament | Núvol |
+| --- | --- | --- | --- |
+| Compra | 6 000 € | 6 000 € | 0 € |
+| Mensual | Electricitat i clima, 70 € | 160 € | 290 € |
+| 60 mesos | 4 200 € | 9 600 € | 17 400 € |
+| **Total** | **10 200 €** | **15 600 €** | **17 400 €** |
+
+El propi sembla guanyar, però la taula no inclou el local, el SAI, les hores de qui l'administra ni la segona línia. I el núvol guanya de molt si només es fa servir **tres mesos a l'any**: 870 € per temporada. Primer es defineix l'ús, després es calcula.
+
+## Exercicis resolts
+
+??? example "1. Quin Tier necessita?"
+    a) Una botiga en línia petita. b) Un hospital. c) Un CPD que es pot aturar un cap de setmana l'any per manteniment.
+
+    a) Normalment, allotjament en un **Tier III** d'un tercer: construir-lo no té sentit. b) **Tier III** com a mínim, i un segon centre. c) **Tier II**: té components redundants, però cal aturar per mantenir-lo. Demanar un Tier IV «per si de cas» pot doblar el cost.
+
+??? example "2. RAID i capacitat"
+    Un NAS amb sis discos de 8 TB. Quina capacitat útil hi ha amb RAID 5, 6 i 10, i quin tries per a còpies de seguretat?
+
+    RAID 5: 5 × 8 = **40 TB**. RAID 6: 4 × 8 = **32 TB**. RAID 10: 3 × 8 = **24 TB**. Per a còpies, **RAID 6**: la velocitat no és crítica i aguanta una segona fallada durant la reconstrucció. En TiB, 32 TB es veuran com a 29,1.
+
+??? example "3. Dues fonts, mal endollades"
+    Un servidor de 700 W té dues fonts de 500 W, una a cada SAI. Es fa manteniment d'un SAI i el servidor s'apaga. Per què?
+
+    Una font sola no pot amb 700 W: les dues es repartien la càrrega, però **no eren redundants**. Han de ser de 750 W o més. Es descobreix fent la prova: treure un cable **el dia de la instal·lació**, no el del manteniment.
+
+??? example "4. Revisar l'inventari"
+    A la revisió física surten dos equips que no hi consten i en falten tres que hi són. Què fas?
+
+    Els dos desconeguts: identificar-los **abans** d'apagar-los (què fan, de qui són) i donar-los d'alta o retirar-los; un equip que ningú coneix no rep pedaços. Els tres que falten: buscar-los, i si no hi són, avisar. Si tenien dades, pot ser una **bretxa**. Després, corregir el procediment: algú va moure equips sense apuntar-ho.
+
 ## Preguntes de repàs
 
 ??? question "Quina diferència pràctica hi ha entre un Tier III i un Tier IV?"

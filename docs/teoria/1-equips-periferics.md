@@ -384,6 +384,154 @@ El detall de les xarxes es fa a 2n, a 0370.
 
 En un monitor importen la **resolució**, la **mida**, la **freqüència** (Hz), el **tipus de panell** (IPS, VA, OLED) i l'ergonomia.
 
+## Aprofundiment
+
+### La jerarquia de memòria, cronometrada
+
+Un petit programa llegeix dades en ordre aleatori dins de blocs cada cop més grans. Temps per lectura (mesures reals en un servidor):
+
+| Mida del bloc | On cap | Temps per lectura |
+| --- | --- | --- |
+| 16 KB | Cau L1 | **1,9 ns** |
+| 256 KB | Cau L2 | 5,2 ns |
+| 4 MB | Entre L2 i L3 | 33 ns |
+| 32 MB | L3 | 118 ns |
+| 256 MB | L3 i RAM | 133 ns |
+
+Entre la primera fila i l'última hi ha un factor de **70**. El processador és el mateix: el que canvia és d'on treu les dades.
+
+I es nota en programes normals. Sumar una taula de 6 000 × 6 000 nombres:
+
+| Manera de recórrer-la | Temps |
+| --- | --- |
+| Per files (dades seguides) | 0,025 s |
+| Per columnes (saltant) | 0,310 s |
+
+El mateix càlcul, **12 vegades** més lent. En llegir una dada, la CPU porta també les veïnes: si les fem servir, ja són a la cau.
+
+### Més nuclis, més velocitat?
+
+La mateixa prova de càlcul en un equip de **dos** nuclis:
+
+| Processos alhora | Operacions per segon |
+| --- | --- |
+| 1 | 2 267 |
+| 2 | 4 484 |
+| 4 | 4 483 |
+
+Amb dos processos va el doble de ràpid. Amb quatre, **igual**: s'han de repartir els mateixos dos nuclis.
+
+A més, no tota la feina es pot repartir. Si el 20 % d'una tasca només es pot fer en ordre, el màxim guany és (**llei d'Amdahl**):
+
+| Nuclis | 2 | 4 | 8 | 16 | Infinits |
+| --- | --- | --- | --- | --- | --- |
+| Velocitat | ×1,7 | ×2,5 | ×3,3 | ×4 | **×5** |
+
+Per això, per a feina d'oficina, sis nuclis ràpids van millor que setze de lents.
+
+### Seqüencial i aleatori: per què un SSD es nota tant
+
+Prova amb `fio` en un disc virtual d'un servidor:
+
+| Prova | Velocitat | Operacions per segon (IOPS) |
+| --- | --- | --- |
+| Lectura seqüencial, blocs d'1 MB | 4 530 MB/s | 4 300 |
+| Lectura aleatòria de 4 KB, d'una en una | **114 MB/s** | 28 000 |
+| Lectura aleatòria de 4 KB, 32 alhora | 893 MB/s | 218 000 |
+
+El mateix disc fa 4 530 o 114 MB/s segons **com** se li demana. La publicitat sempre posa la primera xifra; engegar el sistema i obrir programes s'assembla a la segona.
+
+Un disc dur, amb uns 10 ms per moviment, fa unes **100** operacions aleatòries per segon. Per això, canviar-lo per un SSD és la millora que més es nota en un equip vell.
+
+### Triar la font
+
+| Component | Consum màxim aproximat |
+| --- | --- |
+| Processador | 150 W |
+| Gràfica | 220 W |
+| Placa, memòria, discos i ventiladors | 85 W |
+| **Total** | **455 W** |
+
+455 × 1,25 = 569 W → es tria una de **600 o 650 W**. Una de 1 000 W no farà anar millor l'equip.
+
+L'eficiència també compta si l'equip no s'apaga mai. Per donar 300 W als components:
+
+- amb un 85 % d'eficiència, agafa 353 W de l'endoll;
+- amb un 92 %, 326 W.
+
+Són 27 W de diferència: 235 kWh a l'any, uns **42 €** a 0,18 €/kWh.
+
+### Llegir una fitxa tècnica
+
+> *Portàtil 14", 16 GB DDR5-5600 (1×16), SSD 512 GB NVMe PCIe 4.0 x4, USB-C 10 Gbps amb DP i PD 65 W*
+
+| Dada | Què vol dir de debò |
+| --- | --- |
+| 16 GB **1×16** | Un sol mòdul: **un canal**. 5 600 × 8 = 44,8 GB/s; amb dos mòduls, 89,6. Hi ha lloc per ampliar? |
+| PCIe 4.0 **x4** | Fins a uns 8 GB/s. En una ranura 3.0, la meitat |
+| USB-C **10 Gbps** | 1,25 GB/s com a màxim |
+| **DP** | Es pot connectar un monitor |
+| **PD** 65 W | Es carrega per aquest port |
+| *(No ho diu)* | Pantalla, bateria, RAM soldada? Cal preguntar-ho |
+
+Des del 28 d'abril de 2026, els portàtils nous que es venen a la UE han de poder carregar-se per **USB-C**, com ja passava amb els mòbils.
+
+### Diagnosticar com un arbre
+
+```text
+Prems el botó
+├─ No passa res ──► endoll, interruptor de la font, cable del botó, font
+└─ Giren els ventiladors
+   ├─ No hi ha imatge ──► cable i monitor → memòria (un mòdul) → gràfica
+   └─ Hi ha imatge
+      ├─ No troba el sistema ──► surt el disc a la UEFI? ordre d'arrencada
+      └─ Arrenca
+         ├─ Es penja calent ──► temperatures, ventilador, pasta
+         └─ Es penja a l'atzar ──► memòria, disc (SMART), controladors
+```
+
+Cada pregunta **descarta la meitat** de les causes. Canviar peces a l'atzar surt car i no ensenya res.
+
+### Interpretar SMART
+
+Exemple de sortida de `smartctl -A`:
+
+```text
+  5 Reallocated_Sector_Ct    …   48
+197 Current_Pending_Sector   …   16
+199 UDMA_CRC_Error_Count     …  210
+```
+
+| Atribut | Significat | Què fer |
+| --- | --- | --- |
+| **5** Reassignats | Sectors dolents ja substituïts | Vigilar; si **creix**, canviar el disc |
+| **197** Pendents | Sectors que no es poden llegir | **Copiar les dades avui** |
+| **199** Errors CRC | Falla la comunicació | Sovint és el **cable**, no el disc |
+
+Un disc pot morir sense cap avís SMART. SMART correcte no substitueix la còpia.
+
+## Exercicis resolts
+
+??? example "1. Bits i bytes"
+    Una connexió de 600 Mbit/s baixa un joc de 90 GB. Quant triga, com a mínim?
+
+    600 / 8 = 75 MB/s. 90 000 MB / 75 = 1 200 s: **20 minuts**. L'error habitual és dividir 90 GB entre 600 i dir que són dos minuts i mig.
+
+??? example "2. Compatibilitat"
+    Vols posar en una placa Micro-ATX amb sòcol AM5: un processador AM4, dos mòduls DDR4 i un SSD M.2 SATA. Què falla?
+
+    El **processador** (sòcol diferent) i la **memòria** (AM5 només admet DDR5). L'SSD depèn: moltes ranures M.2 modernes només són NVMe, i cal mirar el manual. Una caixa ATX, en canvi, sí que admet una placa Micro-ATX.
+
+??? example "3. On és el coll d'ampolla?"
+    Un PC per editar vídeo exporta a 40 % de CPU, 98 % de GPU i 20 % de disc. Una altra persona, amb el mateix PC, té la CPU al 15 %, 7,8 de 8 GB de RAM ocupats i el disc al 100 %. Què canviaries a cada un?
+
+    Al primer, la **gràfica**. Al segon, **més RAM**: el disc va al màxim perquè s'hi fa intercanvi. El disc és el símptoma, no la causa. Mateix equip, solucions diferents.
+
+??? example "4. El pressupost de l'oficina"
+    Per a un PC d'administració, amb 600 €, un comercial ofereix: gràfica dedicada i disc dur de 2 TB, o gràfica integrada i SSD de 512 GB amb 16 GB de RAM. Quin tries?
+
+    El segon. Ofimàtica i web no fan servir la gràfica dedicada, i l'SSD i la memòria es noten cada minut. Si calen 2 TB, els fitxers han d'anar al **servidor**, on hi ha còpia.
+
 ## Preguntes de repàs
 
 ??? question "Per què un disc d'1 TB surt com a 931 GiB?"

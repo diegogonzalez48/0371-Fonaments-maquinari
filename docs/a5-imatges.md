@@ -122,6 +122,9 @@ Per clonar Linux, buida l'identificador de màquina abans de capturar (`truncate
 | Arrencada HTTP UEFI | El firmware baixa directament el carregador per HTTP(S) |
 | netboot.xyz | Menú iPXE amb instal·ladors i eines de moltes distribucions |
 
+!!! tip "Per aprofundir: Arrencada per xarxa segura"
+    Què hi ha a sota de FOG, pas a pas: [el mapa de totes les variants](https://diegogonzalez48.github.io/NetBoot-Segur/l00-mapa/) i [com s'instal·la per xarxa](https://diegogonzalez48.github.io/NetBoot-Segur/l10-installar/) sense esborrar cap disc per error. És opcional. El seu servidor fa servir la mateixa xarxa que `fog01`: no poden repartir adreces tots dos alhora.
+
 ## 5. FOG Project
 
 **FOG** és un servidor lliure de clonatge per xarxa: registra equips, captura imatges i les desplega en unicast

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" role="img" aria-labelledby="t d" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">El mateix disc, amb dues taules</title>
+<desc id="d">En un disc MBR la taula és només al primer sector i admet quatre particions primàries. En un disc GPT hi ha una taula al principi i una còpia al final, i una partició ESP amb els carregadors.</desc>
+<defs></defs>
+<rect x="1" y="1" width="798" height="398" rx="14" fill="#ffffff" stroke="#c3d0d4"/>
+<text x="28" y="40" font-size="21" font-weight="700" fill="#00695c">El mateix disc, amb dues taules</text>
+<text x="28" y="80" font-size="16" fill="#a34700" text-anchor="start" font-weight="700">MBR · equips antics</text>
+<rect x="28" y="94" width="66" height="66" rx="5" fill="#fbe9e7" stroke="#b3261e" stroke-width="1.6"/>
+<text x="61.0" y="124" font-size="14" fill="#b3261e" text-anchor="middle" font-weight="700">MBR</text>
+<text x="61.0" y="144" font-size="13" fill="#48606a" text-anchor="middle" font-weight="400">512 B</text>
+<rect x="98" y="94" width="166" height="66" rx="5" fill="#f1f5f6" stroke="#48606a" stroke-width="1.6"/>
+<text x="181.0" y="132" font-size="14" fill="#48606a" text-anchor="middle" font-weight="700">Primària 1</text>
+<rect x="268" y="94" width="166" height="66" rx="5" fill="#f1f5f6" stroke="#48606a" stroke-width="1.6"/>
+<text x="351.0" y="132" font-size="14" fill="#48606a" text-anchor="middle" font-weight="700">Primària 2</text>
+<rect x="438" y="94" width="166" height="66" rx="5" fill="#f1f5f6" stroke="#48606a" stroke-width="1.6"/>
+<text x="521.0" y="132" font-size="14" fill="#48606a" text-anchor="middle" font-weight="700">Primària 3</text>
+<rect x="608" y="94" width="164" height="66" rx="5" fill="#f1f5f6" stroke="#48606a" stroke-width="1.6"/>
+<text x="690.0" y="132" font-size="14" fill="#48606a" text-anchor="middle" font-weight="700">Primària 4</text>
+<text x="28" y="184" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Fins a 2 TiB. Si es fa malbé el primer sector, es perd la taula.</text>
+<text x="28" y="222" font-size="16" fill="#00695c" text-anchor="start" font-weight="700">GPT · equips amb UEFI</text>
+<rect x="28" y="236" width="66" height="66" rx="5" fill="#e0f2f0" stroke="#00695c" stroke-width="1.6"/>
+<text x="61.0" y="266" font-size="14" fill="#00695c" text-anchor="middle" font-weight="700">GPT</text>
+<text x="61.0" y="286" font-size="13" fill="#48606a" text-anchor="middle" font-weight="400">taula</text>
+<rect x="98" y="236" width="86" height="66" rx="5" fill="#f0e8f8" stroke="#6a3d9a" stroke-width="1.6"/>
+<text x="141.0" y="266" font-size="14" fill="#6a3d9a" text-anchor="middle" font-weight="700">ESP</text>
+<text x="141.0" y="286" font-size="13" fill="#48606a" text-anchor="middle" font-weight="400">FAT32</text>
+<rect x="188" y="236" width="216" height="66" rx="5" fill="#e3eefa" stroke="#0b57a4" stroke-width="1.6"/>
+<text x="296.0" y="266" font-size="14" fill="#0b57a4" text-anchor="middle" font-weight="700">Sistema</text>
+<text x="296.0" y="286" font-size="13" fill="#48606a" text-anchor="middle" font-weight="400">NTFS o ext4</text>
+<rect x="408" y="236" width="196" height="66" rx="5" fill="#e3eefa" stroke="#0b57a4" stroke-width="1.6"/>
+<text x="506.0" y="274" font-size="14" fill="#0b57a4" text-anchor="middle" font-weight="700">Dades</text>
+<rect x="608" y="236" width="94" height="66" rx="5" fill="#f1f5f6" stroke="#48606a" stroke-width="1.6"/>
+<text x="655.0" y="266" font-size="14" fill="#48606a" text-anchor="middle" font-weight="700">…</text>
+<text x="655.0" y="286" font-size="13" fill="#48606a" text-anchor="middle" font-weight="400">fins a 128</text>
+<rect x="706" y="236" width="66" height="66" rx="5" fill="#e0f2f0" stroke="#00695c" stroke-width="1.6"/>
+<text x="739.0" y="266" font-size="14" fill="#00695c" text-anchor="middle" font-weight="700">GPT</text>
+<text x="739.0" y="286" font-size="13" fill="#48606a" text-anchor="middle" font-weight="400">còpia</text>
+<text x="28" y="326" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">La còpia del final permet recuperar la taula. A l&#x27;ESP hi ha els carregadors .efi.</text>
+<rect x="28" y="342" width="744" height="40" rx="8" fill="#f1f5f6" stroke="#c3d0d4" stroke-width="1.5"/>
+<text x="44" y="366" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">El primer sector d&#x27;un disc GPT porta un MBR «de protecció», perquè els programes antics no el creguin buit.</text>
+</svg>

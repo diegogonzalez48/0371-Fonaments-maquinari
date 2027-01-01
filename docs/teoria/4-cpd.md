@@ -63,10 +63,7 @@ La norma **ANSI/TIA-942** fa una classificació semblant (*Rated 1* a *4*), i la
 
 Els bastidors es posen **cara a cara**: l'aire fred entra per davant i el calent surt per darrere, sense barrejar-se.
 
-```text
- passadís FRED      passadís CALENT      passadís FRED
-   ▼ ▼ ▼    [rack] ──►  ▲ ▲ ▲  ◄── [rack]    ▼ ▼ ▼
-```
+[![Els servidors agafen aire del passadís fred i l'expulsen al calent; un forat sense tapa el deixa tornar](../assets/images/passadis-fred-calent.svg){ width="800" loading=lazy }](../assets/images/passadis-fred-calent.svg)
 
 Els forats buits es tapen amb **panells cecs** perquè l'aire calent no torni.
 

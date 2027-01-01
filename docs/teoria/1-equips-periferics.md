@@ -9,17 +9,7 @@
 
 Gairebé tots els ordinadors segueixen l'**arquitectura de Von Neumann** (1945): les instruccions i les dades són a la **mateixa memòria**, i un processador les va llegint i executant.
 
-```text
-             ┌──────────────┐
- Entrada ──► │     CPU      │ ──► Sortida
-             └──────┬───────┘
-                    │ busos
-             ┌──────┴───────┐
-             │   Memòria    │
-             └──────┬───────┘
-                    │
-             Emmagatzematge
-```
+[![La CPU al centre, amb la memòria, la gràfica i l'NVMe directes, i la resta a través del xipset](../assets/images/blocs-ordinador.svg){ width="800" loading=lazy }](../assets/images/blocs-ordinador.svg)
 
 L'**arquitectura Harvard** separa la memòria d'instruccions i la de dades. Els processadors actuals combinen totes dues idees: memòria principal comuna, però memòria cau L1 separada.
 
@@ -47,6 +37,8 @@ Per això un disc d'1 TB surt com a 931 GiB: són els mateixos bytes.
 | **Alimentació i refrigeració** | Donar energia i treure calor | Font, dissipador, ventiladors |
 
 ### La jerarquia de memòria
+
+[![Si la memòria cau trigués un segon, la RAM trigaria gairebé dos minuts i un disc dur, quatre mesos](../assets/images/jerarquia-memoria.svg){ width="800" loading=lazy }](../assets/images/jerarquia-memoria.svg)
 
 Com més ràpida, més cara i més petita:
 

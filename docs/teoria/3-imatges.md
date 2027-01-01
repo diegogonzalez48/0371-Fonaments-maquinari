@@ -15,6 +15,8 @@ taula de particions ──► particions ──► sistema de fitxers (formatar)
 
 ### MBR i GPT
 
+[![MBR té una sola taula i quatre primàries; GPT té una còpia de la taula al final del disc](../assets/images/mbr-gpt.svg){ width="800" loading=lazy }](../assets/images/mbr-gpt.svg)
+
 | | **MBR** | **GPT** |
 | --- | --- | --- |
 | Mida màxima | 2 TiB (sectors de 512 bytes) | Pràcticament il·limitada |

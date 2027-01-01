@@ -130,13 +130,7 @@ Per clonar Linux, buida l'identificador de màquina abans de capturar (`truncate
 **FOG** és un servidor lliure de clonatge per xarxa: registra equips, captura imatges i les desplega en unicast
 (un equip) o multicast (molts alhora amb un sol flux). Fa servir PXE/iPXE, TFTP, NFS i una interfície web.
 
-```text
- Equip client ── DHCP (IP + next-server + filename) ──▶ servidor DHCP
-      │
-      ├── TFTP: ipxe.efi (UEFI) o undionly.kpxe (BIOS) ──▶ servidor FOG
-      ├── Menú iPXE de FOG: registrar, capturar, desplegar
-      └── NFS/HTTP: imatge ◀──────────────────────────────▶ /images del servidor FOG
-```
+[![El client rep l'adreça i el nom del fitxer per DHCP, el baixa per TFTP i FOG li dona el menú i la imatge](assets/images/pxe-pas-a-pas.svg){ width="800" loading=lazy }](assets/images/pxe-pas-a-pas.svg)
 
 Configuració del DHCP perquè els clients arrenquin FOG (ISC DHCP, en una xarxa aïllada):
 

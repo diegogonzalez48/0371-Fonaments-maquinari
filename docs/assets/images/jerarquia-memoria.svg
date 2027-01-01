@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 404" role="img" aria-labelledby="t d" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">Si un accés a la memòria cau fos un segon…</title>
+<desc id="d">Escala de temps d&#x27;accés. Si la memòria cau L1 trigués un segon, la RAM trigaria un minut i quaranta segons, un SSD NVMe unes catorze hores i un disc dur uns quatre mesos.</desc>
+<defs></defs>
+<rect x="1" y="1" width="798" height="402" rx="14" fill="#ffffff" stroke="#c3d0d4"/>
+<text x="28" y="40" font-size="21" font-weight="700" fill="#00695c">Si un accés a la memòria cau fos un segon…</text>
+<text x="28" y="72" font-size="13" fill="#48606a" text-anchor="start" font-weight="400">Temps real</text>
+<text x="330" y="72" font-size="13" fill="#48606a" text-anchor="start" font-weight="400">A la nostra escala</text>
+<text x="772" y="72" font-size="13" fill="#48606a" text-anchor="end" font-weight="400">Mida habitual</text>
+<rect x="28" y="84" width="744" height="50" rx="8" fill="#e0f2f0" stroke="#00695c" stroke-width="1.6"/>
+<text x="44" y="115" font-size="16" fill="#00695c" text-anchor="start" font-weight="700">Memòria cau L1</text>
+<text x="290" y="115" font-size="15" fill="#17313a" text-anchor="end" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">1 ns</text>
+<text x="330" y="116" font-size="18" fill="#17313a" text-anchor="start" font-weight="700">1 segon</text>
+<text x="756" y="115" font-size="14" fill="#48606a" text-anchor="end" font-weight="400">de KB a MB</text>
+<rect x="28" y="144" width="744" height="50" rx="8" fill="#e3eefa" stroke="#0b57a4" stroke-width="1.6"/>
+<text x="44" y="175" font-size="16" fill="#0b57a4" text-anchor="start" font-weight="700">Memòria RAM</text>
+<text x="290" y="175" font-size="15" fill="#17313a" text-anchor="end" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">100 ns</text>
+<text x="330" y="176" font-size="18" fill="#17313a" text-anchor="start" font-weight="700">1 minut i 40 segons</text>
+<text x="756" y="175" font-size="14" fill="#48606a" text-anchor="end" font-weight="400">8–64 GB</text>
+<rect x="28" y="204" width="744" height="50" rx="8" fill="#fdeedd" stroke="#a34700" stroke-width="1.6"/>
+<text x="44" y="235" font-size="16" fill="#a34700" text-anchor="start" font-weight="700">SSD NVMe</text>
+<text x="290" y="235" font-size="15" fill="#17313a" text-anchor="end" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">50 µs</text>
+<text x="330" y="236" font-size="18" fill="#17313a" text-anchor="start" font-weight="700">gairebé 14 hores</text>
+<text x="756" y="235" font-size="14" fill="#48606a" text-anchor="end" font-weight="400">centenars de GB a TB</text>
+<rect x="28" y="264" width="744" height="50" rx="8" fill="#fbe9e7" stroke="#b3261e" stroke-width="1.6"/>
+<text x="44" y="295" font-size="16" fill="#b3261e" text-anchor="start" font-weight="700">Disc dur</text>
+<text x="290" y="295" font-size="15" fill="#17313a" text-anchor="end" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">10 ms</text>
+<text x="330" y="296" font-size="18" fill="#17313a" text-anchor="start" font-weight="700">gairebé 4 mesos</text>
+<text x="756" y="295" font-size="14" fill="#48606a" text-anchor="end" font-weight="400">diversos TB</text>
+<rect x="28" y="338" width="744" height="62" rx="8" fill="#f1f5f6" stroke="#c3d0d4" stroke-width="1.5"/>
+<text x="44" y="362" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Són ordres de magnitud, no mesures d&#x27;un equip concret. Quan falta RAM i el sistema fa servir el disc,</text>
+<text x="44" y="384" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">passa de minuts a hores: per això l&#x27;ordinador sembla aturat.</text>
+</svg>

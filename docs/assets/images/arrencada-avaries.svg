@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 410" role="img" aria-labelledby="t d" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">Fins on arriba? Així se sap què falla</title>
+<desc id="d">Del botó al sistema: la font, el firmware, el POST, el gestor d&#x27;arrencada i el nucli. Per a cada fase, el que es veu quan s&#x27;hi atura i què cal mirar.</desc>
+<defs><marker id="f17313a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#17313a"/></marker></defs>
+<rect x="1" y="1" width="798" height="408" rx="14" fill="#ffffff" stroke="#c3d0d4"/>
+<text x="28" y="40" font-size="21" font-weight="700" fill="#00695c">Fins on arriba? Així se sap què falla</text>
+<rect x="28.0" y="72.0" width="163.5" height="64" rx="9" fill="#f1f5f6" stroke="#48606a" stroke-width="1.8"/>
+<text x="109.75" y="100.25" font-size="15" fill="#48606a" text-anchor="middle" font-weight="700">Font</text>
+<text x="109.75" y="119.25" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">230 V → 12 V</text>
+<rect x="221.5" y="72.0" width="163.5" height="64" rx="9" fill="#e3eefa" stroke="#0b57a4" stroke-width="1.8"/>
+<text x="303.25" y="100.25" font-size="15" fill="#0b57a4" text-anchor="middle" font-weight="700">UEFI i POST</text>
+<text x="303.25" y="119.25" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">prova bàsica</text>
+<polyline points="193.5,104 219.5,104" fill="none" stroke="#17313a" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<rect x="415.0" y="72.0" width="163.5" height="64" rx="9" fill="#f0e8f8" stroke="#6a3d9a" stroke-width="1.8"/>
+<text x="496.75" y="100.25" font-size="15" fill="#6a3d9a" text-anchor="middle" font-weight="700">Gestor</text>
+<text x="496.75" y="119.25" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">a la partició ESP</text>
+<polyline points="387.0,104 413.0,104" fill="none" stroke="#17313a" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<rect x="608.5" y="72.0" width="163.5" height="64" rx="9" fill="#e0f2f0" stroke="#00695c" stroke-width="1.8"/>
+<text x="690.25" y="100.25" font-size="15" fill="#00695c" text-anchor="middle" font-weight="700">Sistema</text>
+<text x="690.25" y="119.25" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">nucli i serveis</text>
+<polyline points="580.5,104 606.5,104" fill="none" stroke="#17313a" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<text x="28" y="168" font-size="14" fill="#b3261e" text-anchor="start" font-weight="700">Si s&#x27;atura aquí, es veu…</text>
+<text x="28" y="264" font-size="14" fill="#00695c" text-anchor="start" font-weight="700">I es mira…</text>
+<rect x="28.75" y="180" width="162" height="60" rx="8" fill="#fbe9e7" stroke="#b3261e" stroke-width="1.5"/>
+<text x="109.75" y="215" font-size="14" fill="#17313a" text-anchor="middle" font-weight="600">Res de res</text>
+<rect x="28.75" y="276" width="162" height="60" rx="8" fill="#e0f2f0" stroke="#00695c" stroke-width="1.5"/>
+<text x="109.75" y="302" font-size="14" fill="#17313a" text-anchor="middle" font-weight="600">cable, interruptor</text>
+<text x="109.75" y="321" font-size="14" fill="#17313a" text-anchor="middle" font-weight="600">font, botó</text>
+<rect x="222.25" y="180" width="162" height="60" rx="8" fill="#fbe9e7" stroke="#b3261e" stroke-width="1.5"/>
+<text x="303.25" y="206" font-size="14" fill="#17313a" text-anchor="middle" font-weight="600">Ventiladors,</text>
+<text x="303.25" y="225" font-size="14" fill="#17313a" text-anchor="middle" font-weight="600">sense imatge</text>
+<rect x="222.25" y="276" width="162" height="60" rx="8" fill="#e0f2f0" stroke="#00695c" stroke-width="1.5"/>
+<text x="303.25" y="302" font-size="14" fill="#17313a" text-anchor="middle" font-weight="600">LED o codi: RAM,</text>
+<text x="303.25" y="321" font-size="14" fill="#17313a" text-anchor="middle" font-weight="600">vídeo, CPU</text>
+<rect x="415.75" y="180" width="162" height="60" rx="8" fill="#fbe9e7" stroke="#b3261e" stroke-width="1.5"/>
+<text x="496.75" y="206" font-size="14" fill="#17313a" text-anchor="middle" font-weight="600">«No bootable</text>
+<text x="496.75" y="225" font-size="14" fill="#17313a" text-anchor="middle" font-weight="600">device»</text>
+<rect x="415.75" y="276" width="162" height="60" rx="8" fill="#e0f2f0" stroke="#00695c" stroke-width="1.5"/>
+<text x="496.75" y="302" font-size="14" fill="#17313a" text-anchor="middle" font-weight="600">ordre, disc,</text>
+<text x="496.75" y="321" font-size="14" fill="#17313a" text-anchor="middle" font-weight="600">UEFI o CSM</text>
+<rect x="609.25" y="180" width="162" height="60" rx="8" fill="#fbe9e7" stroke="#b3261e" stroke-width="1.5"/>
+<text x="690.25" y="206" font-size="14" fill="#17313a" text-anchor="middle" font-weight="600">Pantalla d&#x27;error</text>
+<text x="690.25" y="225" font-size="14" fill="#17313a" text-anchor="middle" font-weight="600">o reinicis</text>
+<rect x="609.25" y="276" width="162" height="60" rx="8" fill="#e0f2f0" stroke="#00695c" stroke-width="1.5"/>
+<text x="690.25" y="302" font-size="14" fill="#17313a" text-anchor="middle" font-weight="600">disc, controladors,</text>
+<text x="690.25" y="321" font-size="14" fill="#17313a" text-anchor="middle" font-weight="600">última actualització</text>
+<rect x="28" y="352" width="744" height="40" rx="8" fill="#f1f5f6" stroke="#c3d0d4" stroke-width="1.5"/>
+<text x="44" y="376" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Primer es mira fins on ha arribat i després es toca. Canviar peces a l&#x27;atzar no és diagnosticar.</text>
+</svg>

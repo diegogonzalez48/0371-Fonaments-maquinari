@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 524" role="img" aria-labelledby="t d" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">Arrencar per xarxa, pas a pas</title>
+<desc id="d">El client demana adreça. El DHCP li dona l&#x27;adreça, el servidor d&#x27;arrencada i el nom del fitxer. El client baixa el fitxer per TFTP, arrenca iPXE, rep el menú de FOG i baixa la imatge.</desc>
+<defs><marker id="f00695c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#00695c"/></marker><marker id="f0b57a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0b57a4"/></marker><marker id="f6a3d9a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6a3d9a"/></marker></defs>
+<rect x="1" y="1" width="798" height="522" rx="14" fill="#ffffff" stroke="#c3d0d4"/>
+<text x="28" y="40" font-size="21" font-weight="700" fill="#00695c">Arrencar per xarxa, pas a pas</text>
+<rect x="100" y="79" width="40" height="27" rx="3" fill="#0b57a4"/><rect x="104" y="83" width="32" height="19" fill="#fff"/><path d="M116 106h8v5h7v4h-22v-4h7z" fill="#0b57a4"/>
+<text x="120" y="138" font-size="15" fill="#17313a" text-anchor="middle" font-weight="700">Equip client</text>
+<text x="120" y="156" font-size="13" fill="#48606a" text-anchor="middle" font-weight="400">sense sistema</text>
+<polyline points="120,166 120,440" fill="none" stroke="#c3d0d4" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<rect x="378" y="74" width="44" height="13" rx="2.5" fill="#6a3d9a"/><circle cx="414" cy="80.5" r="2.4" fill="#fff"/><rect x="384" y="79.2" width="16" height="2.6" fill="#fff"/>
+<rect x="378" y="89" width="44" height="13" rx="2.5" fill="#6a3d9a"/><circle cx="414" cy="95.5" r="2.4" fill="#fff"/><rect x="384" y="94.2" width="16" height="2.6" fill="#fff"/>
+<rect x="378" y="104" width="44" height="13" rx="2.5" fill="#6a3d9a"/><circle cx="414" cy="110.5" r="2.4" fill="#fff"/><rect x="384" y="109.2" width="16" height="2.6" fill="#fff"/>
+<text x="400" y="138" font-size="15" fill="#17313a" text-anchor="middle" font-weight="700">Servidor DHCP</text>
+<polyline points="400,166 400,440" fill="none" stroke="#c3d0d4" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<rect x="658" y="74" width="44" height="13" rx="2.5" fill="#00695c"/><circle cx="694" cy="80.5" r="2.4" fill="#fff"/><rect x="664" y="79.2" width="16" height="2.6" fill="#fff"/>
+<rect x="658" y="89" width="44" height="13" rx="2.5" fill="#00695c"/><circle cx="694" cy="95.5" r="2.4" fill="#fff"/><rect x="664" y="94.2" width="16" height="2.6" fill="#fff"/>
+<rect x="658" y="104" width="44" height="13" rx="2.5" fill="#00695c"/><circle cx="694" cy="110.5" r="2.4" fill="#fff"/><rect x="664" y="109.2" width="16" height="2.6" fill="#fff"/>
+<text x="680" y="138" font-size="15" fill="#17313a" text-anchor="middle" font-weight="700">Servidor FOG</text>
+<text x="680" y="156" font-size="13" fill="#48606a" text-anchor="middle" font-weight="400">TFTP, HTTP i NFS</text>
+<polyline points="680,166 680,440" fill="none" stroke="#c3d0d4" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<polyline points="120,196 400,196" fill="none" stroke="#0b57a4" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#f0b57a4)"/>
+<rect x="167.4" y="183.1" width="185.2" height="23.8" rx="6" fill="#ffffff" stroke="#0b57a4" stroke-width="1.2"/>
+<text x="260.0" y="199.9" font-size="14" fill="#0b57a4" text-anchor="middle" font-weight="600">«Necessito una adreça»</text>
+<circle cx="142" cy="196" r="13" fill="#0b57a4"/>
+<text x="142" y="201" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">1</text>
+<polyline points="400,250 120,250" fill="none" stroke="#6a3d9a" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#f6a3d9a)"/>
+<rect x="175.0" y="237.1" width="170.0" height="23.8" rx="6" fill="#ffffff" stroke="#6a3d9a" stroke-width="1.2"/>
+<text x="260.0" y="253.9" font-size="14" fill="#6a3d9a" text-anchor="middle" font-weight="600">adreça i next-server</text>
+<circle cx="378" cy="250" r="13" fill="#6a3d9a"/>
+<text x="378" y="255" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">2</text>
+<text x="260.0" y="276" font-size="13" fill="#48606a" text-anchor="middle" font-weight="400">i filename: què ha de baixar</text>
+<polyline points="120,304 680,304" fill="none" stroke="#0b57a4" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#f0b57a4)"/>
+<rect x="311.2" y="291.1" width="177.6" height="23.8" rx="6" fill="#ffffff" stroke="#0b57a4" stroke-width="1.2"/>
+<text x="400.0" y="307.9" font-size="14" fill="#0b57a4" text-anchor="middle" font-weight="600">TFTP: dona&#x27;m ipxe.efi</text>
+<circle cx="142" cy="304" r="13" fill="#0b57a4"/>
+<text x="142" y="309" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">3</text>
+<text x="400.0" y="330" font-size="13" fill="#48606a" text-anchor="middle" font-weight="400">client UEFI. Amb BIOS, undionly.kpxe</text>
+<polyline points="680,358 120,358" fill="none" stroke="#00695c" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#f00695c)"/>
+<rect x="250.4" y="345.1" width="299.2" height="23.8" rx="6" fill="#ffffff" stroke="#00695c" stroke-width="1.2"/>
+<text x="400.0" y="361.9" font-size="14" fill="#00695c" text-anchor="middle" font-weight="600">menú: registrar, capturar o desplegar</text>
+<circle cx="658" cy="358" r="13" fill="#00695c"/>
+<text x="658" y="363" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">4</text>
+<polyline points="680,412 120,412" fill="none" stroke="#00695c" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#f00695c)"/>
+<rect x="315.0" y="399.1" width="170.0" height="23.8" rx="6" fill="#ffffff" stroke="#00695c" stroke-width="1.2"/>
+<text x="400.0" y="415.9" font-size="14" fill="#00695c" text-anchor="middle" font-weight="600">la imatge, a trossos</text>
+<circle cx="658" cy="412" r="13" fill="#00695c"/>
+<text x="658" y="417" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">5</text>
+<text x="400.0" y="438" font-size="13" fill="#48606a" text-anchor="middle" font-weight="400">unicast: a un equip · multicast: a tots alhora</text>
+<rect x="28" y="454" width="744" height="62" rx="8" fill="#f1f5f6" stroke="#c3d0d4" stroke-width="1.5"/>
+<text x="44" y="478" font-size="13" fill="#17313a" text-anchor="start" font-weight="400">Si té adreça i no passa d&#x27;aquí: next-server o filename. Si baixa el fitxer i no arrenca: BIOS o UEFI, o Secure Boot.</text>
+<text x="44" y="500" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Dos DHCP a la mateixa xarxa es trepitgen: per això es fa en una xarxa aïllada.</text>
+</svg>

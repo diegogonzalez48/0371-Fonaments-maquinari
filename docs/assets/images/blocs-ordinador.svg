@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" role="img" aria-labelledby="t d" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">Les peces d&#x27;un ordinador i com es parlen</title>
+<desc id="d">La CPU és al centre i es comunica amb la memòria RAM, amb la gràfica i els discos NVMe per PCIe, i amb el xipset, d&#x27;on pengen els discos SATA, els ports USB i la xarxa.</desc>
+<defs><marker id="f48606a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#48606a"/></marker><marker id="f0b57a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0b57a4"/></marker><marker id="fa34700" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a34700"/></marker><marker id="f6a3d9a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6a3d9a"/></marker></defs>
+<rect x="1" y="1" width="798" height="438" rx="14" fill="#ffffff" stroke="#c3d0d4"/>
+<text x="28" y="40" font-size="21" font-weight="700" fill="#00695c">Les peces d&#x27;un ordinador i com es parlen</text>
+<rect x="305.0" y="108.0" width="190" height="84" rx="9" fill="#00695c" stroke="#00695c" stroke-width="1.8"/>
+<text x="400" y="148.0" font-size="20" fill="#ffffff" text-anchor="middle" font-weight="700">CPU</text>
+<text x="400" y="167.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="400">executa instruccions</text>
+<rect x="34.0" y="108.0" width="176" height="84" rx="9" fill="#e3eefa" stroke="#0b57a4" stroke-width="1.8"/>
+<text x="122" y="137.25" font-size="15" fill="#0b57a4" text-anchor="middle" font-weight="700">Memòria RAM</text>
+<text x="122" y="156.25" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">dades en ús</text>
+<text x="122" y="174.25" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">es buida en apagar</text>
+<rect x="592.0" y="73.0" width="176" height="62" rx="9" fill="#fdeedd" stroke="#a34700" stroke-width="1.8"/>
+<text x="680" y="100.25" font-size="15" fill="#a34700" text-anchor="middle" font-weight="700">Gràfica</text>
+<text x="680" y="119.25" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">PCIe x16</text>
+<rect x="592.0" y="165.0" width="176" height="62" rx="9" fill="#fdeedd" stroke="#a34700" stroke-width="1.8"/>
+<text x="680" y="192.25" font-size="15" fill="#a34700" text-anchor="middle" font-weight="700">SSD NVMe</text>
+<text x="680" y="211.25" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">PCIe x4 · M.2</text>
+<rect x="305.0" y="259.0" width="190" height="62" rx="9" fill="#f0e8f8" stroke="#6a3d9a" stroke-width="1.8"/>
+<text x="400" y="286.25" font-size="15" fill="#6a3d9a" text-anchor="middle" font-weight="700">Xipset</text>
+<text x="400" y="305.25" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">reparteix la resta</text>
+<polyline points="212,150 303,150" fill="none" stroke="#0b57a4" stroke-width="4" stroke-linejoin="round" marker-end="url(#f0b57a4)" marker-start="url(#f0b57a4)"/>
+<text x="257" y="138" font-size="13" fill="#0b57a4" text-anchor="middle" font-weight="600">molt ràpid</text>
+<polyline points="497,134 540,134 540,104 590,104" fill="none" stroke="#a34700" stroke-width="4" stroke-linejoin="round" marker-end="url(#fa34700)" marker-start="url(#fa34700)"/>
+<polyline points="497,166 540,166 540,196 590,196" fill="none" stroke="#a34700" stroke-width="4" stroke-linejoin="round" marker-end="url(#fa34700)" marker-start="url(#fa34700)"/>
+<polyline points="400,194 400,257" fill="none" stroke="#6a3d9a" stroke-width="3" stroke-linejoin="round" marker-end="url(#f6a3d9a)" marker-start="url(#f6a3d9a)"/>
+<rect x="34.0" y="259.0" width="176" height="62" rx="9" fill="#f1f5f6" stroke="#48606a" stroke-width="1.8"/>
+<text x="122" y="286.25" font-size="15" fill="#48606a" text-anchor="middle" font-weight="700">Discos SATA</text>
+<text x="122" y="305.25" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">fins a 6 Gbit/s</text>
+<polyline points="212,290 303,290" fill="none" stroke="#48606a" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#f48606a)" marker-start="url(#f48606a)"/>
+<rect x="592.0" y="259.0" width="176" height="62" rx="9" fill="#f1f5f6" stroke="#48606a" stroke-width="1.8"/>
+<text x="680" y="286.25" font-size="15" fill="#48606a" text-anchor="middle" font-weight="700">USB, xarxa, so</text>
+<text x="680" y="305.25" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">perifèrics</text>
+<polyline points="590,290 497,290" fill="none" stroke="#48606a" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#f48606a)" marker-start="url(#f48606a)"/>
+<rect x="28" y="344" width="744" height="84" rx="8" fill="#f1f5f6" stroke="#c3d0d4" stroke-width="1.5"/>
+<text x="44" y="368" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Com més a prop de la CPU, més ràpid. Per això la gràfica i l&#x27;NVMe hi van directes.</text>
+<text x="44" y="390" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Una segona ranura M.2 pot compartir línies amb els ports SATA: ho diu el manual de la placa.</text>
+<text x="44" y="412" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">L&#x27;esquema és el d&#x27;un equip de sobretaula actual. Cada placa reparteix les línies a la seva manera.</text>
+</svg>

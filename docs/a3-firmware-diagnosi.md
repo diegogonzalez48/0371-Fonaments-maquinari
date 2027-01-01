@@ -13,9 +13,7 @@
 
 ## 1. La posada en marxa
 
-```text
-Botó d'engegada ─▶ font (senyal Power Good) ─▶ firmware UEFI ─▶ POST ─▶ gestor d'arrencada ─▶ sistema operatiu
-```
+[![Font, UEFI i POST, gestor i sistema: què es veu i què es mira si s'atura a cada fase](assets/images/arrencada-avaries.svg){ width="800" loading=lazy }](assets/images/arrencada-avaries.svg)
 
 1. La font estabilitza les tensions i avisa la placa (Power Good).
 2. La CPU executa el **firmware** guardat a la memòria flaix de la placa.
